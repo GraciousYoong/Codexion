@@ -6,7 +6,7 @@
 /*   By: gyoong <gyoong@student.42kl.edu.my>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 16:13:28 by gyoong            #+#    #+#             */
-/*   Updated: 2026/10/07 17:13:21 by gyoong           ###   ########.fr       */
+/*   Updated: 2026/10/07 19:06:53 by gyoong           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,8 @@
 # include <sys/time.h>
 # include <limits.h>
 
-/*
-Proper usage: ./codexion <no_of_coders> \
-<time_to_burnout> <time_to_compile> <time_to_refactor> \
-<no_of_compiles_required> <dongle_cooldown> <scheduler>
-
-compile with -Wall -Wextra -Werror -pthread
-*/
-
 typedef pthread_mutex_t	t_mutex;
 typedef long			t_ms;
-
 typedef struct s_coder	t_coder;
 typedef struct s_data	t_data;
 
@@ -40,6 +31,17 @@ typedef enum e_schedule
 	FIFO = 1,
 	EDF = 2
 }	t_schedule;
+
+typedef enum e_error
+{
+	ERR_USAGE,
+	ERR_INVALID_NUMBER,
+	ERR_INVALID_CODER_COUNT,
+	ERR_INVALID_SCHEDULER,
+	ERR_MALLOC,
+	ERR_THREAD,
+	ERR_MUTEX
+}	t_error;
 
 typedef struct s_heap
 {
@@ -85,5 +87,8 @@ typedef struct s_data
 	t_dongle	*dongles; //array of dongles
 	pthread_t	monitor;
 }	t_data;
+
+/*utils.c*/
+void	error_exit(t_error error, const char *detail);
 
 #endif
