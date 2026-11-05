@@ -24,6 +24,15 @@ void	error_exit(t_error error, const char *detail)
 		fprintf(stderr,
 			"Error: \"%s\" is not a valid number.\n"
 			"Expected: a positive integer.\n", detail);
+    else if (error == ERR_INT_OVERFLOW)
+		fprintf(stderr,
+			"Error: \"%s\" is is too large.\n"
+			"Expected: a positive integer no greater than %d.\n", 
+            detail, INT_MAX);
+	else if (error == ERR_CODER_NUM)
+		fprintf(stderr,
+			"Error: \"%s\" is not a valid number of coders.\n"
+			"Expected: at least 1 coder.\n", detail);
 	else if (error == ERR_INVALID_SCHEDULER)
 		fprintf(stderr,
 			"Error: \"%s\" is not a valid scheduler.\n"
