@@ -110,4 +110,10 @@ void	parse_input(t_data *data, char **av);
 /*init.c*/
 void	data_init(t_data *data);
 
+/*time.c*/
+t_ms	get_time_ms(void);
+bool	is_stopped(t_data *data);
+void	stop_simulation(t_data *data);
+void	smart_sleep(t_data *data, t_ms duration);
+
 #endif

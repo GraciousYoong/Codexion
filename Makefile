@@ -20,7 +20,8 @@ HEADER		= codexion.h
 SRCS		= main.c \
 			  parsing.c \
 			  error.c \
-			  init.c
+			  init.c \
+			  time.c
 
 
 OBJS		= $(SRCS:.c=.o)
