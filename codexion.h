@@ -107,4 +107,7 @@ void	error_exit(t_error error, const char *detail);
 /*parsing.c*/
 void	parse_input(t_data *data, char **av);
 
+/*init.c*/
+void	data_init(t_data *data);
+
 #endif

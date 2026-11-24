@@ -51,15 +51,16 @@ static t_error	init_dongle(t_dongle *dongle, int id)
 		free(dongle->waiting_list.array);
 		return (ERR_COND);
 	}
+	return (ERR_NONE);
 }
 
-static t_error	init_coder(t_data *data, int id)
+static t_error	init_coder(t_data *data, int i)
 {
 	t_coder	*coder;
 
 	coder = &data->coders[i];
 	memset(coder, 0, sizeof(t_coder));
-	coder->coder_id = id;
+	coder->coder_id = i + 1;
 	coder->data = data;
 	coder->left_dongle = &data->dongles[i];
 	coder->right_dongle = &data->dongles[(i + 1) % data->number_of_coders];
@@ -90,7 +91,7 @@ void	data_init(t_data *data)
 
 	data->coders = malloc(sizeof(t_coder) * data->number_of_coders);
 	data->dongles = malloc(sizeof(t_dongle) * data->number_of_coders);
-	if (!data->coders || !data_dongles)
+	if (!data->coders || !data->dongles)
 		init_fail(data, 0, 0, ERR_MALLOC);
 	i = -1;
 	while (++i < data->number_of_coders)
@@ -102,7 +103,7 @@ void	data_init(t_data *data)
 	i = -1;
 	while (++i < data->number_of_coders)
 	{
-		err = init_coder(data, i + 1);
+		err = init_coder(data, i);
 		if (err != ERR_NONE)
 			init_fail(data, data->number_of_coders, i, err);
 	}
