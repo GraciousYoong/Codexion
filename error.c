@@ -12,7 +12,7 @@
 
 #include "codexion.h"
 
-void	error_exit(t_error error, const char *detail)
+static void	print_input_error(t_error error, const char *detail)
 {
 	if (error == ERR_USAGE)
 		fprintf(stderr,
@@ -24,11 +24,11 @@ void	error_exit(t_error error, const char *detail)
 		fprintf(stderr,
 			"Error: \"%s\" is not a valid number.\n"
 			"Expected: a positive integer.\n", detail);
-    else if (error == ERR_INT_OVERFLOW)
+	else if (error == ERR_INT_OVERFLOW)
 		fprintf(stderr,
-			"Error: \"%s\" is is too large.\n"
-			"Expected: a positive integer no greater than %d.\n", 
-            detail, INT_MAX);
+			"Error: \"%s\" is too large.\n"
+			"Expected: a positive integer no greater than %d.\n",
+			detail, INT_MAX);
 	else if (error == ERR_CODER_NUM)
 		fprintf(stderr,
 			"Error: \"%s\" is not a valid number of coders.\n"
@@ -37,14 +37,24 @@ void	error_exit(t_error error, const char *detail)
 		fprintf(stderr,
 			"Error: \"%s\" is not a valid scheduler.\n"
 			"Accepted values: \"fifo\" or \"edf\".\n", detail);
-	else if (error == ERR_MALLOC)
-		fprintf(stderr,
-			"Error: Memory allocation failed.\n");
+}
+
+static void	print_system_error(t_error error)
+{
+	if (error == ERR_MALLOC)
+		fprintf(stderr, "Error: Memory allocation failed.\n");
 	else if (error == ERR_THREAD)
-		fprintf(stderr,
-			"Error: Failed to create a thread.\n");
+		fprintf(stderr, "Error: Failed to create a thread.\n");
 	else if (error == ERR_MUTEX)
+		fprintf(stderr, "Error: Failed to initialize a mutex.\n");
+	else if (error == ERR_COND)
 		fprintf(stderr,
-			"Error: Failed to initialize a mutex.\n");
+			"Error: Failed to initialize a condition variable.\n");
+}
+
+void	error_exit(t_error error, const char *detail)
+{
+	print_input_error(error, detail);
+	print_system_error(error);
 	exit(EXIT_FAILURE);
 }

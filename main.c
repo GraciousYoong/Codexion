@@ -15,7 +15,7 @@
 int	main(int ac, char **av)
 {
 	t_data	data;
-	
+
 	if (ac != 9)
 		error_exit(ERR_USAGE, NULL);
 	else
