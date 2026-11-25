@@ -90,7 +90,7 @@ typedef struct s_data
 	long			number_of_compiles_required;
 	t_ms			dongle_cooldown;
 	t_schedule		scheduler;
-	t_ms			start_simulation;
+	t_ms			start_time;
 	bool			end_simulation;
 	t_coder			*coders; //array of coders
 	t_dongle		*dongles; //array of dongles
@@ -116,4 +116,18 @@ bool	is_stopped(t_data *data);
 void	stop_simulation(t_data *data);
 void	smart_sleep(t_data *data, t_ms duration);
 
+/*log.c*/
+void	print_status(t_coder *coder, const char *msg);
+void	print_burnout(t_coder *coder);
+
+/*clean.c*/
+void	destroy_all(t_data *data, int dongles_ok, int coders_ok);
+void	clean(t_data *data);
+
+/*simulation.c*/
+void	start_simulation(t_data *data);
+
+/*heap.c*/
+bool	heap_push(t_heap *heap, t_coder *coder);
+t_coder	*heap_pop(t_heap *heap);
 #endif

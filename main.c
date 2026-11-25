@@ -22,7 +22,7 @@ int	main(int ac, char **av)
 	{
 		parse_input(&data, av);
 		data_init(&data);
-		simulation_start(&data);
+		start_simulation(&data);
 		clean(&data);
 	}
 }

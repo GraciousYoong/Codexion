@@ -21,7 +21,11 @@ SRCS		= main.c \
 			  parsing.c \
 			  error.c \
 			  init.c \
-			  time.c
+			  time.c \
+			  log.c \
+			  clean.c \
+			  simulation.c \
+			  heap.c
 
 
 OBJS		= $(SRCS:.c=.o)
