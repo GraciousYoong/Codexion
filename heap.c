@@ -33,7 +33,7 @@ Only the pointers move; the coders themselves stay where they are.
 */
 static void	swap(t_coder **a, t_coder **b)
 {
-	t_coder	temp;
+	t_coder	*temp;
 
 	temp = *a;
 	*a = *b;

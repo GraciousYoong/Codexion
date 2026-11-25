@@ -25,7 +25,9 @@ SRCS		= main.c \
 			  log.c \
 			  clean.c \
 			  simulation.c \
-			  heap.c
+			  heap.c \
+			  dongle_take.c \
+			  dongle_release.c
 
 
 OBJS		= $(SRCS:.c=.o)

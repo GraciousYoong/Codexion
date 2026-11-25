@@ -31,6 +31,19 @@ t_ms	get_time_ms(void)
 	return (tv.tv_sec * 1000 + tv.tv_usec / 1000);
 }
 
+/*
+struct timespec             // used by pthread_cond_timedwait
+{
+	time_t	tv_sec;         // seconds
+	long	tv_nsec;        // NANOseconds (0 to 999,999,999)
+};
+*/
+void	ms_to_timespec(t_ms ms, struct timespec *ts)
+{
+	ts->tv_sec = ms/1000;
+	ts->tv_nsec = (ms % 1000) * 1000000;
+}
+
 /*Checks whether simulation ended.*/
 bool	is_stopped(t_data *data)
 {
