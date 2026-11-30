@@ -40,7 +40,7 @@ struct timespec             // used by pthread_cond_timedwait
 */
 void	ms_to_timespec(t_ms ms, struct timespec *ts)
 {
-	ts->tv_sec = ms/1000;
+	ts->tv_sec = ms / 1000;
 	ts->tv_nsec = (ms % 1000) * 1000000;
 }
 

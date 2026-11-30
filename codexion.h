@@ -130,4 +130,11 @@ void	start_simulation(t_data *data);
 /*heap.c*/
 bool	heap_push(t_heap *heap, t_coder *coder);
 t_coder	*heap_pop(t_heap *heap);
+
+/*dongle_take*/
+bool	take_both_dongles(t_coder *coder);
+
+/*dongle_release*/
+void	release_both_dongles(t_coder *coder);
+
 #endif
