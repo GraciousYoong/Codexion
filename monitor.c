@@ -52,7 +52,7 @@ static bool	all_compiled(t_data *data)
 	while (++i < data->number_of_coders)
 	{
 		pthread_mutex_lock(&data->coders[i].coder_lock);
-		count = data->coders[i]->compile_count;
+		count = data->coders[i].compile_count;
 		pthread_mutex_unlock(&data->coders[i].coder_lock);
 		if (count < data->number_of_compiles_required)
 			return (false);
