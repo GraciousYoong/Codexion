@@ -56,7 +56,7 @@ void	start_simulation(t_data *data)
 	while (++i < data->number_of_coders)
 	{
 		if (pthread_create(&data->coders[i].thread_id, NULL,
-				coder_routine, data->coders[i]) != 0)
+				coder_routine, &data->coders[i]) != 0)
 			thread_fail(data, i);
 	}
 	if (pthread_create(&data->monitor, NULL,
@@ -65,5 +65,5 @@ void	start_simulation(t_data *data)
 	i = -1;
 	while (++i < data->number_of_coders)
 		pthread_join(data->coders[i].thread_id, NULL);
-	pthread_join (data->monitor, NULL);
+	pthread_join(data->monitor, NULL);
 }
