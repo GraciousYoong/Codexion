@@ -141,4 +141,7 @@ void	release_both_dongles(t_coder *coder);
 void	*coder_routine(void *arg);
 
 /*monitor.c*/
+void	wake_all_coders(t_data *data);
+void	*monitor_routine(void *arg);
+
 #endif

@@ -25,7 +25,7 @@ static void	thread_fail(t_data *data, int created)
 	wake_all_coders(data);
 	while (--created >= 0)
 	{
-		pthread_join(data->coders[i].coder_id, NULL);
+		pthread_join(data->coders[created].thread_id, NULL);
 	}
 	clean(data);
 	error_exit(ERR_THREAD, NULL);
@@ -55,12 +55,12 @@ void	start_simulation(t_data *data)
 	i = -1;
 	while (++i < data->number_of_coders)
 	{
-		if (pthread_create(&data->coders[i]->thread_id, NULL,
-				coder_routine(), data->coders[i]) != 0)
+		if (pthread_create(&data->coders[i].thread_id, NULL,
+				coder_routine, data->coders[i]) != 0)
 			thread_fail(data, i);
 	}
 	if (pthread_create(&data->monitor, NULL,
-			monitor_routine(), data) != 0)
+			monitor_routine, data) != 0)
 		thread_fail(data, data->number_of_coders);
 	i = -1;
 	while (++i < data->number_of_coders)
