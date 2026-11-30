@@ -24,10 +24,12 @@ SRCS		= main.c \
 			  time.c \
 			  log.c \
 			  clean.c \
-			  simulation.c \
+			  simulation_init.c \
 			  heap.c \
 			  dongle_take.c \
-			  dongle_release.c
+			  dongle_release.c \
+			  routine.c \
+			  monitor.c
 
 
 OBJS		= $(SRCS:.c=.o)

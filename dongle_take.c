@@ -23,7 +23,7 @@ Caller must hold the dongle's dongle_lock.
 static bool	can_take(t_dongle *dongle, t_coder *coder)
 {
 	return (dongle->waiting_list.size > 0
-		&& dongle->waiting_list.list.array[0] == coder
+		&& dongle->waiting_list.array[0] == coder
 		&& !dongle->in_use
 		&& get_time_ms() >= dongle->available_at);
 }
@@ -45,7 +45,7 @@ static void	prepare_request(t_coder *coder)
 	coder->request_seq = data->next_seq;
 	data->next_seq++;
 	pthread_mutex_unlock(&data->seq_lock);
-	coder->burnoutt_deadline = coder->last_compile + data->time_to_burnout;
+	coder->burnout_deadline = coder->last_compile + data->time_to_burnout;
 }
 
 /*
@@ -74,14 +74,14 @@ static bool	take_dongle(t_coder *coder, t_dongle *dongle)
 			pthread_mutex_unlock(&dongle->dongle_lock);
 			return (false);
 		}
-		if (dongle->waiting_list.array[0] && !dongle->in_use)
+		if (dongle->waiting_list.array[0] == coder && !dongle->in_use)
 		{
 			ms_to_timespec(dongle->available_at, &ts);
 			pthread_cond_timedwait(&dongle->dongle_cond,
 				&dongle->dongle_lock, &ts);
 		}
 		else
-			pthread_cond_timedwait(&dongle->dongle_cond, &dongle->dongle_lock);
+			pthread_cond_wait(&dongle->dongle_cond, &dongle->dongle_lock);
 	}
 	heap_pop(&dongle->waiting_list);
 	dongle->in_use = true;
@@ -91,9 +91,8 @@ static bool	take_dongle(t_coder *coder, t_dongle *dongle)
 
 /*
 Takes both dongles a coder needs to compile.
-- Deadlock prevention: always take the dongle with the smaller id
-  first. This breaks the circular wait (Coffman condition), because
-  the last coder reaches for dongle 1 before dongle N.
+- Deadlock prevention: odd coders take left first, even take right first.
+  This breaks the circular wait (Coffman condition).
 - Gets the ticket once (prepare_request), then takes each dongle and
   logs "has taken a dongle" after each (after unlocking it).
 - 1 coder: left == right, so after the only dongle it waits until
@@ -107,7 +106,7 @@ bool	take_both_dongles(t_coder *coder)
 
 	first = coder->left_dongle;
 	second = coder->right_dongle;
-	if (first->dongle_id > second->dongle_id)
+	if (coder->coder_id % 2 == 0)
 	{
 		first = coder->right_dongle;
 		second = coder->left_dongle;

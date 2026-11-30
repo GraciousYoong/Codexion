@@ -68,9 +68,8 @@ typedef struct s_dongle
 typedef struct s_coder
 {
 	int				coder_id;
-	long			compile_count;
-	bool			compile_done;
-	t_ms			last_compile;
+	long			compile_count; //protected by coder_lock
+	t_ms			last_compile; //protected by coder_lock
 	t_mutex			coder_lock; //avoid data race of monitor and coder
 	t_dongle		*left_dongle;
 	t_dongle		*right_dongle;
@@ -112,6 +111,7 @@ void	data_init(t_data *data);
 
 /*time.c*/
 t_ms	get_time_ms(void);
+void	ms_to_timespec(t_ms ms, struct timespec *ts);
 bool	is_stopped(t_data *data);
 void	stop_simulation(t_data *data);
 void	smart_sleep(t_data *data, t_ms duration);
@@ -124,17 +124,21 @@ void	print_burnout(t_coder *coder);
 void	destroy_all(t_data *data, int dongles_ok, int coders_ok);
 void	clean(t_data *data);
 
-/*simulation.c*/
+/*simulation_init.c*/
 void	start_simulation(t_data *data);
 
 /*heap.c*/
 bool	heap_push(t_heap *heap, t_coder *coder);
 t_coder	*heap_pop(t_heap *heap);
 
-/*dongle_take*/
+/*dongle_take.c*/
 bool	take_both_dongles(t_coder *coder);
 
-/*dongle_release*/
+/*dongle_release.c*/
 void	release_both_dongles(t_coder *coder);
 
+/*routine.c*/
+void	*coder_routine(void *arg);
+
+/*monitor.c*/
 #endif
